@@ -20,6 +20,10 @@
       --app-width: 480px;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      height: 100%;
+      overflow: hidden;
+    }
     body {
       font-family: 'Prompt', sans-serif;
       background-color: #e2e8f0;
@@ -34,14 +38,18 @@
     }
     .app-view {
       display: none;
-      min-height: 100dvh;
+      height: 100dvh;
       max-width: var(--app-width);
       margin: 0 auto;
       background: var(--bg);
       position: relative;
       box-shadow: 0 0 40px rgba(15, 23, 42, 0.14);
+      overflow: hidden;
     }
-    .app-view.active { display: block; }
+    .app-view.active {
+      display: flex;
+      flex-direction: column;
+    }
     .app-view.active-flex { display: flex; }
 
     #viewLogin {
@@ -85,9 +93,10 @@
     .bank-header {
       background: linear-gradient(145deg, #0f172a 0%, #1e3a8a 58%, #2563eb 100%);
       color: #fff;
-      padding: 18px 18px 66px;
-      border-radius: 0 0 30px 30px;
+      padding: 12px 16px 46px;
+      border-radius: 0 0 26px 26px;
       position: relative;
+      flex-shrink: 0;
     }
     .bank-top-row {
       display: flex;
@@ -99,8 +108,8 @@
       color: #fff;
       border: 1px solid rgba(255, 255, 255, 0.25);
       border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 0.85rem;
+      padding: 5px 11px;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
       transition: 0.15s;
@@ -109,28 +118,29 @@
 
     .bank-balance-card {
       background: #fff;
-      border-radius: 22px;
-      padding: 16px;
-      margin: -48px 14px 14px;
-      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+      border-radius: 20px;
+      padding: 12px 14px;
+      margin: -36px 12px 10px;
+      box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
       border: 1px solid rgba(226, 232, 240, 0.9);
       position: relative;
       z-index: 5;
+      flex-shrink: 0;
     }
     .period-segment {
       display: flex;
       gap: 4px;
       background: #f1f5f9;
-      padding: 4px;
-      border-radius: 12px;
-      margin-bottom: 12px;
+      padding: 3px;
+      border-radius: 10px;
+      margin-bottom: 8px;
     }
     .period-segment .btn-chip {
       border: none;
       background: transparent;
-      padding: 6px 8px;
-      border-radius: 9px;
-      font-size: 0.82rem;
+      padding: 5px 6px;
+      border-radius: 8px;
+      font-size: 0.78rem;
       color: #64748b;
     }
     .period-segment .btn-chip.active {
@@ -141,28 +151,28 @@
     .balance-sub-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-top: 10px;
-      padding-top: 10px;
+      gap: 6px;
+      margin-top: 8px;
+      padding-top: 8px;
       border-top: 1px dashed #e2e8f0;
     }
     .balance-sub-box {
       background: #f8fafc;
-      border-radius: 14px;
-      padding: 8px 11px;
+      border-radius: 12px;
+      padding: 6px 10px;
     }
     .compact-filter-row {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-      margin-top: 10px;
+      gap: 6px;
+      margin-top: 8px;
     }
     .form-select-mini {
       background: #f8fafc;
       border: 1px solid #e2e8f0;
       border-radius: 10px;
-      padding: 7px 10px;
-      font-size: 0.82rem;
+      padding: 6px 8px;
+      font-size: 0.8rem;
       font-weight: 600;
       color: #334155;
       width: 100%;
@@ -175,44 +185,45 @@
 
     .menu-grid-card {
       background: #fff;
-      border-radius: 22px;
-      padding: 16px 14px 14px;
-      margin-bottom: 14px;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+      border-radius: 20px;
+      padding: 12px 10px 10px;
+      margin-bottom: 10px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
       border: 1px solid #e2e8f0;
+      flex-shrink: 0;
     }
     .menu-grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 12px 10px;
+      gap: 8px 6px;
     }
     .menu-tile {
       background: transparent;
       border: none;
-      padding: 4px 2px;
+      padding: 2px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       cursor: pointer;
       transition: 0.15s;
       color: #1e293b;
     }
     .menu-tile:active { transform: scale(0.92); }
     .menu-icon-box {
-      width: 56px;
-      height: 56px;
-      border-radius: 18px;
+      width: 48px;
+      height: 48px;
+      border-radius: 15px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.55rem;
+      font-size: 1.35rem;
       box-shadow: 0 4px 10px rgba(15, 23, 42, 0.05);
     }
     .menu-tile-label {
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       font-weight: 600;
-      line-height: 1.2;
+      line-height: 1.15;
       text-align: center;
       color: #334155;
     }
@@ -225,15 +236,47 @@
     .ico-indigo { background: #eef2ff; color: #4f46e5; border: 1px solid #e0e7ff; }
     .ico-slate { background: #f8fafc; color: #475569; border: 1px solid #e2e8f0; }
 
-    .main-container { padding: 0 14px 96px; }
-    .sub-page-container { padding: 14px 14px 96px; }
+    .tab-pane-dash {
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .dash-inner {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    .main-container {
+      padding: 0 12px 8px;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .scroll-area {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding-bottom: 6px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .sub-page-container {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 12px 12px 16px;
+      margin-top: -36px;
+      position: relative;
+      z-index: 5;
+      -webkit-overflow-scrolling: touch;
+    }
 
     .pro-card {
-      background: #fff; border-radius: 20px; padding: 16px;
-      box-shadow: 0 4px 14px rgba(15,23,42,0.04); border: 1px solid #e2e8f0; margin-bottom: 14px;
+      background: #fff; border-radius: 18px; padding: 14px;
+      box-shadow: 0 4px 14px rgba(15,23,42,0.04); border: 1px solid #e2e8f0; margin-bottom: 10px;
     }
     .item-card {
-      background: #fff; border-radius: 18px; padding: 14px 16px; margin-bottom: 10px;
+      background: #fff; border-radius: 16px; padding: 12px 14px; margin-bottom: 8px;
       border: 1px solid #e2e8f0; border-left: 5px solid var(--primary);
       box-shadow: 0 2px 8px rgba(15,23,42,0.03); cursor: pointer; transition: 0.15s;
     }
@@ -270,28 +313,24 @@
     .due-picker-row { display: none; gap: 8px; margin-bottom: 12px; }
 
     .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
+      position: relative;
       width: 100%;
-      max-width: var(--app-width);
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.98);
       border-top: 1px solid #e2e8f0;
       display: flex;
       justify-content: space-around;
-      padding: 8px 6px 12px;
+      padding: 6px 6px 10px;
       z-index: 200;
-      box-shadow: 0 -6px 20px rgba(15,23,42,0.06);
+      flex-shrink: 0;
+      box-shadow: 0 -4px 14px rgba(15,23,42,0.05);
     }
     .bottom-nav-item {
-      background: none; border: none; flex: 1; color: #64748b; font-size: 0.75rem;
+      background: none; border: none; flex: 1; color: #64748b; font-size: 0.72rem;
       font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 2px;
-      padding: 6px 0; border-radius: 14px; transition: 0.15s; cursor: pointer;
+      padding: 5px 0; border-radius: 12px; transition: 0.15s; cursor: pointer;
     }
     .bottom-nav-item.active { color: var(--primary); background: #eff6ff; }
-    .bottom-nav-item .nav-ico { font-size: 1.3rem; line-height: 1.1; }
+    .bottom-nav-item .nav-ico { font-size: 1.25rem; line-height: 1.1; }
 
     .modal-overlay {
       position: fixed; inset: 0; background: rgba(15,23,42,0.72);
@@ -481,25 +520,27 @@
 </div>
 
 <div id="viewClient" class="app-view">
-  <div class="bank-header" style="padding-bottom: 52px;">
+  <div class="bank-header">
     <div class="bank-top-row">
       <div>
         <div class="small opacity-75">บัญชีลูกค้า</div>
-        <h5 class="fw-bold m-0">👤 ข้อมูลสัญญาของฉัน</h5>
+        <h6 class="fw-bold m-0">👤 ข้อมูลสัญญาของฉัน</h6>
       </div>
       <button onclick="logout()" class="bank-logout-btn">🚪 ออก</button>
     </div>
   </div>
   <div class="bank-balance-card text-center">
-    <div id="cliPhotoBox" class="mx-auto mb-2 d-flex align-items-center justify-content-center" style="width:76px; height:76px; border-radius:22px; background:#eff6ff; overflow:hidden; font-size:2.2rem;">👤</div>
-    <h5 class="fw-bold mb-1" id="cliName">-</h5>
+    <div id="cliPhotoBox" class="mx-auto mb-2 d-flex align-items-center justify-content-center" style="width:68px; height:68px; border-radius:20px; background:#eff6ff; overflow:hidden; font-size:2rem;">👤</div>
+    <h6 class="fw-bold mb-1" id="cliName">-</h6>
     <div class="small text-muted" id="cliPhone">-</div>
   </div>
   <div class="main-container">
-    <h6 class="fw-bold mb-2">📝 สัญญาเงินกู้</h6>
-    <div id="cliLoansList"></div>
-    <h6 class="fw-bold mt-4 mb-2">🧾 ประวัติการชำระเงิน</h6>
-    <div id="cliPaysList"></div>
+    <div class="scroll-area">
+      <h6 class="fw-bold mb-2">📝 สัญญาเงินกู้</h6>
+      <div id="cliLoansList"></div>
+      <h6 class="fw-bold mt-3 mb-2">🧾 ประวัติการชำระเงิน</h6>
+      <div id="cliPaysList"></div>
+    </div>
   </div>
 </div>
 
@@ -508,59 +549,61 @@
     <div class="bank-top-row">
       <div class="text-truncate pe-2">
         <div class="small opacity-75" id="uNavGroup">สาย: -</div>
-        <h5 class="fw-bold m-0 text-truncate" id="uNavName">พนักงาน</h5>
+        <h6 class="fw-bold m-0 text-truncate" id="uNavName">พนักงาน</h6>
       </div>
-      <div class="d-flex gap-2">
+      <div class="d-flex gap-1">
         <button onclick="loadAllData()" class="bank-logout-btn">🔄</button>
         <button onclick="logout()" class="bank-logout-btn">🚪 ออก</button>
       </div>
     </div>
   </div>
 
-  <div id="uTabDash">
-    <div class="bank-balance-card">
-      <div class="small text-muted">ยอดปล่อยกู้กำลังดำเนินการ</div>
-      <div class="fw-bold fs-2 text-primary lh-sm">฿<span id="uTotalLoan">0</span></div>
-      <div class="balance-sub-grid">
-        <div class="balance-sub-box">
-          <div class="small text-muted">ยอดคงค้าง</div>
-          <div class="fw-bold fs-5 text-warning">฿<span id="uTotalRemain">0</span></div>
-        </div>
-        <div class="balance-sub-box">
-          <div class="small text-muted">ลูกค้า Active</div>
-          <div class="fw-bold fs-5 text-success"><span id="uTotalClients">0</span> คน</div>
-        </div>
-      </div>
-    </div>
-
-    <div class="main-container">
-      <div class="menu-grid-card">
-        <div class="fw-bold mb-3 d-flex justify-content-between align-items-center">
-          <span>📱 ทำรายการด่วน</span>
-          <span class="small text-muted fw-normal">แตะเพื่อเริ่ม</span>
-        </div>
-        <div class="menu-grid-3">
-          <button type="button" class="menu-tile" onclick="openPayModal()">
-            <div class="menu-icon-box ico-blue">💸</div>
-            <span class="menu-tile-label">รับชำระเงิน</span>
-          </button>
-          <button type="button" class="menu-tile" onclick="openCreateLoanModal()">
-            <div class="menu-icon-box ico-green">📝</div>
-            <span class="menu-tile-label">เปิดสัญญาใหม่</span>
-          </button>
-          <button type="button" class="menu-tile" onclick="document.getElementById('duePickerUser').style.display='flex'; document.getElementById('duePickerAdmin').style.display='none'; showDueByDate('user')">
-            <div class="menu-icon-box ico-amber">📅</div>
-            <span class="menu-tile-label">เช็คยอดดิว</span>
-          </button>
+  <div id="uTabDash" class="tab-pane-dash">
+    <div class="dash-inner">
+      <div class="bank-balance-card">
+        <div class="small text-muted">ยอดปล่อยกู้กำลังดำเนินการ</div>
+        <div class="fw-bold fs-3 text-primary lh-sm">฿<span id="uTotalLoan">0</span></div>
+        <div class="balance-sub-grid">
+          <div class="balance-sub-box">
+            <div class="small text-muted">ยอดคงค้าง</div>
+            <div class="fw-bold fs-6 text-warning">฿<span id="uTotalRemain">0</span></div>
+          </div>
+          <div class="balance-sub-box">
+            <div class="small text-muted">ลูกค้า Active</div>
+            <div class="fw-bold fs-6 text-success"><span id="uTotalClients">0</span> คน</div>
+          </div>
         </div>
       </div>
 
-      <h6 class="fw-bold text-danger mt-2 mb-2">🔔 ใกล้ครบกำหนด / ค้างชำระ</h6>
-      <div id="uAlertsList"></div>
+      <div class="main-container">
+        <div class="menu-grid-card">
+          <div class="fw-bold small mb-2 d-flex justify-content-between align-items-center">
+            <span>📱 ทำรายการด่วน</span>
+            <span class="text-muted fw-normal">แตะเพื่อเริ่ม</span>
+          </div>
+          <div class="menu-grid-3">
+            <button type="button" class="menu-tile" onclick="openPayModal()">
+              <div class="menu-icon-box ico-blue">💸</div>
+              <span class="menu-tile-label">รับชำระเงิน</span>
+            </button>
+            <button type="button" class="menu-tile" onclick="openCreateLoanModal()">
+              <div class="menu-icon-box ico-green">📝</div>
+              <span class="menu-tile-label">เปิดสัญญาใหม่</span>
+            </button>
+            <button type="button" class="menu-tile" onclick="document.getElementById('duePickerUser').style.display='flex'; document.getElementById('duePickerAdmin').style.display='none'; showDueByDate('user')">
+              <div class="menu-icon-box ico-amber">📅</div>
+              <span class="menu-tile-label">เช็คยอดดิว</span>
+            </button>
+          </div>
+        </div>
+
+        <h6 class="fw-bold small text-danger mb-2 flex-shrink-0">🔔 ใกล้ครบกำหนด / ค้างชำระ</h6>
+        <div id="uAlertsList" class="scroll-area"></div>
+      </div>
     </div>
   </div>
 
-  <div id="uTabLoans" class="sub-page-container" style="display:none; margin-top:-42px; position:relative; z-index:5;">
+  <div id="uTabLoans" class="sub-page-container" style="display:none;">
     <div class="pro-card p-3">
       <div class="fw-bold text-primary mb-2">📝 รายการสัญญา</div>
       <input type="text" id="uSearchLoan" class="form-control-big mb-2" placeholder="🔍 ค้นหาชื่อลูกค้า หรือ รหัสสัญญา..." oninput="renderUserLoans()">
@@ -576,7 +619,7 @@
     <div id="uLoansList"></div>
   </div>
 
-  <div id="uTabClients" class="sub-page-container" style="display:none; margin-top:-42px; position:relative; z-index:5;">
+  <div id="uTabClients" class="sub-page-container" style="display:none;">
     <div class="pro-card p-3">
       <div class="fw-bold text-primary mb-2">👥 ข้อมูลลูกค้าในสาย</div>
       <input type="text" id="uSearchClient" class="form-control-big" placeholder="🔍 ค้นหาชื่อ หรือ เบอร์โทร..." oninput="renderUserClients()">
@@ -584,8 +627,8 @@
     <div id="uClientsList"></div>
   </div>
 
-  <div id="uTabPays" class="sub-page-container" style="display:none; margin-top:-42px; position:relative; z-index:5;">
-    <div class="pro-card p-3 mb-3">
+  <div id="uTabPays" class="sub-page-container" style="display:none;">
+    <div class="pro-card p-3 mb-2">
       <div class="fw-bold text-primary m-0">🧾 ประวัติรับเงินล่าสุดในสาย</div>
     </div>
     <div id="uPaysList"></div>
@@ -604,7 +647,7 @@
     <div class="bank-top-row">
       <div>
         <div class="small opacity-75">Fintech Pro Mobile</div>
-        <h5 class="fw-bold m-0">🛡️ ผู้ดูแลระบบ</h5>
+        <h6 class="fw-bold m-0">🛡️ ผู้ดูแลระบบ</h6>
       </div>
       <div class="d-flex gap-1">
         <button onclick="openSettingsModal()" class="bank-logout-btn">⚙️</button>
@@ -614,98 +657,100 @@
     </div>
   </div>
 
-  <div id="aTabDash">
-    <div class="bank-balance-card">
-      <div class="period-segment">
-        <button type="button" class="btn-chip" id="aChipToday" onclick="setAdminPeriod('today')">วันนี้</button>
-        <button type="button" class="btn-chip active" id="aChipMonth" onclick="setAdminPeriod('month')">เดือนนี้</button>
-        <button type="button" class="btn-chip" id="aChipAll" onclick="setAdminPeriod('all')">ทั้งหมด</button>
-      </div>
+  <div id="aTabDash" class="tab-pane-dash">
+    <div class="dash-inner">
+      <div class="bank-balance-card">
+        <div class="period-segment">
+          <button type="button" class="btn-chip" id="aChipToday" onclick="setAdminPeriod('today')">วันนี้</button>
+          <button type="button" class="btn-chip active" id="aChipMonth" onclick="setAdminPeriod('month')">เดือนนี้</button>
+          <button type="button" class="btn-chip" id="aChipAll" onclick="setAdminPeriod('all')">ทั้งหมด</button>
+        </div>
 
-      <div class="d-flex justify-content-between align-items-center mb-1">
-        <span class="small text-muted">ยอดปล่อยกู้รวม (Active)</span>
-        <span class="badge bg-primary bg-opacity-10 text-primary rounded-pill">ภาพรวมระบบ</span>
-      </div>
-      <div class="fw-bold fs-2 text-primary lh-sm">฿<span id="aTotalLoan">0</span></div>
+        <div class="d-flex justify-content-between align-items-center">
+          <span class="small text-muted">ยอดปล่อยกู้รวม (Active)</span>
+          <span class="badge bg-primary bg-opacity-10 text-primary rounded-pill">ภาพรวมระบบ</span>
+        </div>
+        <div class="fw-bold fs-3 text-primary lh-sm">฿<span id="aTotalLoan">0</span></div>
 
-      <div class="balance-sub-grid">
-        <div class="balance-sub-box">
-          <div class="small text-muted">หนี้คงค้าง</div>
-          <div class="fw-bold fs-6 text-warning">฿<span id="aTotalRemain">0</span></div>
-        </div>
-        <div class="balance-sub-box">
-          <div class="small text-muted">ยอดเก็บได้จริง</div>
-          <div class="fw-bold fs-6 text-success">฿<span id="aTotalCollected">0</span></div>
-        </div>
-        <div class="balance-sub-box">
-          <div class="small text-muted">กำไรดอก + ปรับ</div>
-          <div class="fw-bold fs-6 text-primary">฿<span id="aTotalProfit">0</span></div>
-        </div>
-        <div class="balance-sub-box">
-          <div class="small text-muted">ลูกค้า / พนักงาน</div>
-          <div class="fw-bold fs-6">
-            <span class="text-success"><span id="aTotalClients">0</span></span>
-            <span class="text-muted mx-1">/</span>
-            <span style="color:#7c3aed;"><span id="aTotalStaff">0</span> คน</span>
+        <div class="balance-sub-grid">
+          <div class="balance-sub-box">
+            <div style="font-size:0.75rem;" class="text-muted">หนี้คงค้าง</div>
+            <div class="fw-bold text-warning">฿<span id="aTotalRemain">0</span></div>
+          </div>
+          <div class="balance-sub-box">
+            <div style="font-size:0.75rem;" class="text-muted">ยอดเก็บได้จริง</div>
+            <div class="fw-bold text-success">฿<span id="aTotalCollected">0</span></div>
+          </div>
+          <div class="balance-sub-box">
+            <div style="font-size:0.75rem;" class="text-muted">กำไรดอก + ปรับ</div>
+            <div class="fw-bold text-primary">฿<span id="aTotalProfit">0</span></div>
+          </div>
+          <div class="balance-sub-box">
+            <div style="font-size:0.75rem;" class="text-muted">ลูกค้า / พนักงาน</div>
+            <div class="fw-bold">
+              <span class="text-success"><span id="aTotalClients">0</span></span>
+              <span class="text-muted mx-1">/</span>
+              <span style="color:#7c3aed;"><span id="aTotalStaff">0</span> คน</span>
+            </div>
           </div>
         </div>
-      </div>
 
-      <div class="compact-filter-row">
-        <select id="aFilterGroup" class="form-select-mini" onchange="renderAdminDash()"><option value="all">ทุกสายงาน</option></select>
-        <select id="aFilterStaff" class="form-select-mini" onchange="renderAdminDash()"><option value="all">พนักงานทุกคน</option></select>
-      </div>
-    </div>
-
-    <div class="main-container">
-      <div class="menu-grid-card">
-        <div class="fw-bold mb-3 d-flex justify-content-between align-items-center">
-          <span>📱 คำสั่งด่วน</span>
-          <span class="small text-muted fw-normal">แตะเพื่อจัดการ</span>
-        </div>
-        <div class="menu-grid-3">
-          <button type="button" class="menu-tile" onclick="openStaffModal()">
-            <div class="menu-icon-box ico-cyan">➕</div>
-            <span class="menu-tile-label">เพิ่มพนักงาน</span>
-          </button>
-          <button type="button" class="menu-tile" onclick="openClientModal()">
-            <div class="menu-icon-box ico-purple">👤</div>
-            <span class="menu-tile-label">เพิ่มลูกค้า</span>
-          </button>
-          <button type="button" class="menu-tile" onclick="openOverdueModal()">
-            <div class="menu-icon-box ico-rose">🚨</div>
-            <span class="menu-tile-label">ค้างชำระ</span>
-          </button>
-          <button type="button" class="menu-tile" onclick="document.getElementById('duePickerAdmin').style.display='flex'; document.getElementById('duePickerUser').style.display='none'; showDueByDate('admin')">
-            <div class="menu-icon-box ico-amber">📅</div>
-            <span class="menu-tile-label">เช็คยอดดิว</span>
-          </button>
-          <button type="button" class="menu-tile" onclick="openLogsModal()">
-            <div class="menu-icon-box ico-slate">📜</div>
-            <span class="menu-tile-label">ประวัติระบบ</span>
-          </button>
-          <button type="button" class="menu-tile" onclick="openExportModal()">
-            <div class="menu-icon-box ico-green">📊</div>
-            <span class="menu-tile-label">ส่งออก Excel</span>
-          </button>
+        <div class="compact-filter-row">
+          <select id="aFilterGroup" class="form-select-mini" onchange="renderAdminDash()"><option value="all">ทุกสายงาน</option></select>
+          <select id="aFilterStaff" class="form-select-mini" onchange="renderAdminDash()"><option value="all">พนักงานทุกคน</option></select>
         </div>
       </div>
 
-      <h6 class="fw-bold mt-2 mb-2">📊 สรุปยอดตามสายงาน</h6>
-      <div id="aGroupSummary"></div>
+      <div class="main-container">
+        <div class="menu-grid-card">
+          <div class="fw-bold small mb-2 d-flex justify-content-between align-items-center">
+            <span>📱 คำสั่งด่วน</span>
+            <span class="text-muted fw-normal">แตะเพื่อจัดการ</span>
+          </div>
+          <div class="menu-grid-3">
+            <button type="button" class="menu-tile" onclick="openStaffModal()">
+              <div class="menu-icon-box ico-cyan">➕</div>
+              <span class="menu-tile-label">เพิ่มพนักงาน</span>
+            </button>
+            <button type="button" class="menu-tile" onclick="openClientModal()">
+              <div class="menu-icon-box ico-purple">👤</div>
+              <span class="menu-tile-label">เพิ่มลูกค้า</span>
+            </button>
+            <button type="button" class="menu-tile" onclick="openOverdueModal()">
+              <div class="menu-icon-box ico-rose">🚨</div>
+              <span class="menu-tile-label">ค้างชำระ</span>
+            </button>
+            <button type="button" class="menu-tile" onclick="document.getElementById('duePickerAdmin').style.display='flex'; document.getElementById('duePickerUser').style.display='none'; showDueByDate('admin')">
+              <div class="menu-icon-box ico-amber">📅</div>
+              <span class="menu-tile-label">เช็คยอดดิว</span>
+            </button>
+            <button type="button" class="menu-tile" onclick="openLogsModal()">
+              <div class="menu-icon-box ico-slate">📜</div>
+              <span class="menu-tile-label">ประวัติระบบ</span>
+            </button>
+            <button type="button" class="menu-tile" onclick="openExportModal()">
+              <div class="menu-icon-box ico-green">📊</div>
+              <span class="menu-tile-label">ส่งออก Excel</span>
+            </button>
+          </div>
+        </div>
+
+        <h6 class="fw-bold small mb-2 flex-shrink-0">📊 สรุปยอดตามสายงาน</h6>
+        <div id="aGroupSummary" class="scroll-area"></div>
+      </div>
     </div>
   </div>
 
-  <div id="aTabStaff" class="sub-page-container" style="display:none; margin-top:-42px; position:relative; z-index:5;">
-    <div class="pro-card p-3 mb-3 d-flex justify-content-between align-items-center">
+  <div id="aTabStaff" class="sub-page-container" style="display:none;">
+    <div class="pro-card p-3 mb-2 d-flex justify-content-between align-items-center">
       <div class="fw-bold text-primary">👔 จัดการพนักงาน</div>
       <button onclick="openStaffModal()" class="btn btn-primary btn-sm fw-bold rounded-pill px-3">➕ เพิ่มพนักงาน</button>
     </div>
     <div id="aStaffList"></div>
   </div>
 
-  <div id="aTabClients" class="sub-page-container" style="display:none; margin-top:-42px; position:relative; z-index:5;">
-    <div class="pro-card p-3 mb-3">
+  <div id="aTabClients" class="sub-page-container" style="display:none;">
+    <div class="pro-card p-3 mb-2">
       <div class="d-flex justify-content-between align-items-center mb-2">
         <div class="fw-bold text-primary">👥 รายชื่อลูกค้า</div>
         <button onclick="openClientModal()" class="btn btn-success btn-sm fw-bold rounded-pill px-3">➕ เพิ่มลูกค้า</button>
@@ -715,7 +760,7 @@
     <div id="aClientsList"></div>
   </div>
 
-  <div id="aTabLoans" class="sub-page-container" style="display:none; margin-top:-42px; position:relative; z-index:5;">
+  <div id="aTabLoans" class="sub-page-container" style="display:none;">
     <div class="pro-card p-3">
       <div class="fw-bold text-primary mb-2">📝 รายการสัญญาทั้งหมด</div>
       <input type="text" id="aSearchLoan" class="form-control-big mb-2" placeholder="🔍 ค้นหาชื่อลูกค้า / รหัสสัญญา..." oninput="renderAdminLoans()">
@@ -729,8 +774,8 @@
     <div id="aLoansList"></div>
   </div>
 
-  <div id="aTabPays" class="sub-page-container" style="display:none; margin-top:-42px; position:relative; z-index:5;">
-    <div class="pro-card p-3 mb-3">
+  <div id="aTabPays" class="sub-page-container" style="display:none;">
+    <div class="pro-card p-3 mb-2">
       <div class="fw-bold text-primary m-0">🧾 ประวัติการรับเงินล่าสุด</div>
     </div>
     <div id="aPaysList"></div>

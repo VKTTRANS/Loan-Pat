@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Fintech Pro</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="logo1.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.json">
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #0f172a;
+      --accent: #3b82f6;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --bg: #f1f5f9;
+      --app-width: 480px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Prompt', sans-serif;
+      background-color: #e2e8f0;
+      color: #0f172a;
+      margin: 0;
+      font-size: 15px;
+    }
+    button, button:focus, button:focus-visible,
+    .bottom-nav-item:focus, .menu-tile:focus, .btn-chip:focus, .btn-tap:focus {
+      outline: none !important;
+      box-shadow: none;
+    }
+    .app-view {
+      display: none;
+      min-height: 100dvh;
+      max-width: var(--app-width);
+      margin: 0 auto;
+      background: var(--bg);
+      position: relative;
+      box-shadow: 0 0 40px rgba(15, 23, 42, 0.14);
+    }
+    .app-view.active { display: block; }
+    .app-view.active-flex { display: flex; }
+
+    #viewLogin {
+      max-width: 100%;
+      box-shadow: none;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(145deg, #0f172a 0%, #1e3a8a 60%, #2563eb 100%);
+      padding: 16px;
+      user-select: none;
+    }
+    .login-card {
+      background: #fff;
+      border-radius: 30px;
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.35);
+      width: 100%;
+      max-width: 380px;
+      padding: 28px 22px;
+      text-align: center;
+    }
+    .shake { animation: shakeError 0.4s both; }
+    @keyframes shakeError {
+      10%, 90% { transform: translate3d(-3px, 0, 0); }
+      20%, 80% { transform: translate3d(5px, 0, 0); }
+      30%, 50%, 70% { transform: translate3d(-7px, 0, 0); }
+      40%, 60% { transform: translate3d(7px, 0, 0); }
+    }
+    .pin-dots { display: flex; justify-content: center; gap: 18px; margin: 18px 0 24px; }
+    .pin-dot { width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid #cbd5e1; transition: 0.15s; }
+    .pin-dot.filled { border-color: var(--primary); background: var(--primary); transform: scale(1.15); }
+    .pin-dot.error { border-color: var(--danger); background: var(--danger); }
+    .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 280px; margin: 0 auto; }
+    .key-btn {
+      height: 64px; border-radius: 20px; border: 1.5px solid #e2e8f0; background: #f8fafc;
+      color: #0f172a; font-size: 1.65rem; font-weight: 700; display: flex; align-items: center;
+      justify-content: center; cursor: pointer; transition: 0.1s;
+    }
+    .key-btn:active { transform: scale(0.92); background: #dbeafe; border-color: #3b82f6; color: #1d4ed8; }
+    .key-btn.key-action { font-size: 1.05rem; background: #f1f5f9; color: #475569; }
+
+    .bank-header {
+      background: linear-gradient(145deg, #0f172a 0%, #1e3a8a 58%, #2563eb 100%);
+      color: #fff;
+      padding: 18px 18px 66px;
+      border-radius: 0 0 30px 30px;
+      position: relative;
+    }
+    .bank-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .bank-logout-btn {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .bank-logout-btn:active { transform: scale(0.94); background: rgba(255,255,255,0.28); }
+
+    .bank-balance-card {
+      background: #fff;
+      border-radius: 22px;
+      padding: 16px;
+      margin: -48px 14px 14px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      position: relative;
+      z-index: 5;
+    }
+    .period-segment {
+      display: flex;
+      gap: 4px;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+    .period-segment .btn-chip {
+      border: none;
+      background: transparent;
+      padding: 6px 8px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      color: #64748b;
+    }
+    .period-segment .btn-chip.active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+    .balance-sub-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed #e2e8f0;
+    }
+    .balance-sub-box {
+      background: #f8fafc;
+      border-radius: 14px;
+      padding: 8px 11px;
+    }
+    .compact-filter-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .form-select-mini {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #334155;
+      width: 100%;
+    }
+    .form-select-mini:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: #fff;
+    }
+
+    .menu-grid-card {
+      background: #fff;
+      border-radius: 22px;
+      padding: 16px 14px 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+      border: 1px solid #e2e8f0;
+    }
+    .menu-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px 10px;
+    }
+    .menu-tile {
+      background: transparent;
+      border: none;
+      padding: 4px 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: 0.15s;
+      color: #1e293b;
+    }
+    .menu-tile:active { transform: scale(0.92); }
+    .menu-icon-box {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.55rem;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.05);
+    }
+    .menu-tile-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      line-height: 1.2;
+      text-align: center;
+      color: #334155;
+    }
+    .ico-blue { background: #eff6ff; color: #2563eb; border: 1px solid #dbeafe; }
+    .ico-green { background: #ecfdf5; color: #059669; border: 1px solid #d1fae5; }
+    .ico-amber { background: #fffbeb; color: #d97706; border: 1px solid #fef3c7; }
+    .ico-purple { background: #f5f3ff; color: #7c3aed; border: 1px solid #ede9fe; }
+    .ico-rose { background: #fff1f2; color: #e11d48; border: 1px solid #ffe4e6; }
+    .ico-cyan { background: #ecfeff; color: #0891b2; border: 1px solid #cffafe; }
+    .ico-indigo { background: #eef2ff; color: #4f46e5; border: 1px solid #e0e7ff; }
+    .ico-slate { background: #f8fafc; color: #475569; border: 1px solid #e2e8f0; }
+
+    .main-container { padding: 0 14px 96px; }
+    .sub-page-container { padding: 14px 14px 96px; }
+
+    .pro-card {
+      background: #fff; border-radius: 20px; padding: 16px;
+      box-shadow: 0 4px 14px rgba(15,23,42,0.04); border: 1px solid #e2e8f0; margin-bottom: 14px;
+    }
+    .item-card {
+      background: #fff; border-radius: 18px; padding: 14px 16px; margin-bottom: 10px;
+      border: 1px solid #e2e8f0; border-left: 5px solid var(--primary);
+      box-shadow: 0 2px 8px rgba(15,23,42,0.03); cursor: pointer; transition: 0.15s;
+    }
+    .item-card:active { transform: scale(0.98); background: #f8fafc; }
+
+    .form-control-big, .form-select-big {
+      background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 14px;
+      padding: 11px 14px; font-size: 0.98rem; font-weight: 500; width: 100%;
+    }
+    .form-control-big:focus, .form-select-big:focus {
+      background: #fff; border-color: var(--primary); outline: none;
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.12);
+    }
+    .btn-tap {
+      min-height: 46px; border-radius: 14px; font-weight: 700; font-size: 0.96rem;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      border: none; transition: 0.15s; cursor: pointer; text-decoration: none;
+    }
+    .btn-tap:active { transform: scale(0.96); }
+    .btn-chip {
+      border: 1.5px solid #e2e8f0; background: #f8fafc; color: #475569;
+      border-radius: 12px; padding: 8px 10px; font-weight: 600; font-size: 0.88rem;
+      flex: 1; text-align: center; cursor: pointer; transition: 0.15s;
+    }
+    .btn-chip.active, .btn-chip:active {
+      background: #eff6ff; border-color: var(--primary); color: var(--primary);
+    }
+    .upload-btn {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      border: 2px dashed #94a3b8; border-radius: 14px; padding: 12px;
+      background: #f8fafc; color: #334155; font-weight: 600; cursor: pointer; width: 100%;
+    }
+    .upload-btn.has-file { border-color: var(--success); background: #f0fdf4; color: #047857; }
+    .due-picker-row { display: none; gap: 8px; margin-bottom: 12px; }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: var(--app-width);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 6px 12px;
+      z-index: 200;
+      box-shadow: 0 -6px 20px rgba(15,23,42,0.06);
+    }
+    .bottom-nav-item {
+      background: none; border: none; flex: 1; color: #64748b; font-size: 0.75rem;
+      font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 2px;
+      padding: 6px 0; border-radius: 14px; transition: 0.15s; cursor: pointer;
+    }
+    .bottom-nav-item.active { color: var(--primary); background: #eff6ff; }
+    .bottom-nav-item .nav-ico { font-size: 1.3rem; line-height: 1.1; }
+
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(15,23,42,0.72);
+      backdrop-filter: blur(4px); z-index: 1000; display: none;
+      align-items: flex-end; justify-content: center;
+    }
+    .modal-overlay.center { align-items: center; padding: 16px; }
+    .modal-sheet {
+      background: #f8fafc; border-radius: 26px 26px 0 0; width: 100%; max-width: var(--app-width);
+      max-height: 92dvh; overflow-y: auto; padding: 20px 16px 28px;
+      animation: slideUp 0.25s ease-out;
+    }
+    .modal-overlay.center .modal-sheet { border-radius: 24px; max-width: 350px; background: #fff; }
+    @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+
+    .loader-overlay {
+      position: fixed; inset: 0; background: rgba(15,23,42,0.75); backdrop-filter: blur(4px);
+      z-index: 9999; display: none; align-items: center; justify-content: center; flex-direction: column;
+    }
+    .img-viewer {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 10000;
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .img-viewer img { max-width: 100%; max-height: 90dvh; border-radius: 12px; }
+    .avatar-sm { width: 50px; height: 50px; border-radius: 14px; object-fit: cover; background: #e2e8f0; }
+    .tab-pills { display: flex; gap: 6px; background: #e2e8f0; padding: 4px; border-radius: 14px; margin-bottom: 14px; }
+    .tab-pill {
+      flex: 1; text-align: center; padding: 9px; border-radius: 10px; font-weight: 700;
+      color: #475569; cursor: pointer; font-size: 0.9rem;
+    }
+    .tab-pill.active { background: #fff; color: var(--primary); box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+    .receipt-box {
+      background: #f8fafc; border: 1.5px dashed #94a3b8; border-radius: 14px;
+      padding: 14px; text-align: left; font-size: 0.9rem; white-space: pre-wrap;
+      line-height: 1.55; color: #1e293b;
+    }
+  </style>
+</head>
+<body>
+
+<div id="loader" class="loader-overlay">
+  <div class="spinner-border text-light mb-3" style="width: 3rem; height: 3rem;"></div>
+  <h6 class="text-white fw-bold m-0">กำลังโหลด...</h6>
+</div>
+
+<div id="imgViewer" class="img-viewer" onclick="this.style.display='none'">
+  <img id="fullImg" src="" alt="">
+</div>
+
+<div id="modalAlert" class="modal-overlay center" style="z-index: 5000;">
+  <div class="modal-sheet text-center p-4">
+    <div id="alertIcon" style="font-size: 3rem;">✅</div>
+    <h5 id="alertTitle" class="fw-bold mt-2 mb-2">สำเร็จ</h5>
+    <p id="alertMsg" class="text-muted mb-4" style="white-space: pre-wrap;"></p>
+    <button id="alertBtn" class="btn-tap bg-primary text-white w-100" onclick="closeModal('modalAlert')">ตกลง</button>
+  </div>
+</div>
+
+<div id="modalReceipt" class="modal-overlay center" style="z-index: 4800;">
+  <div class="modal-sheet text-center p-4" style="max-width: 390px;">
+    <h5 class="fw-bold text-success mb-2">🧾 ใบเสร็จรับชำระเงิน</h5>
+    <img id="receiptImgPreview" alt="สลิปใบเสร็จ" style="width:100%; border-radius:16px; border:1px solid #e2e8f0; margin-bottom:12px; display:none;">
+    <div id="receiptPreview" class="receipt-box mb-3" style="display:none;"></div>
+    <button onclick="shareOrDownloadReceipt()" class="btn-tap bg-primary text-white w-100 mb-2">🖼️ บันทึก / แชร์รูปสลิป</button>
+    <button onclick="copyCurrentReceipt()" class="btn-tap bg-success text-white w-100 mb-2">📋 คัดลอกข้อความส่ง LINE</button>
+    <button onclick="closeModal('modalReceipt')" class="btn-tap bg-secondary bg-opacity-25 text-dark w-100">ปิดหน้าต่าง</button>
+  </div>
+</div>
+
+<div id="modalOverdue" class="modal-overlay">
+  <div class="modal-sheet">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h5 class="fw-bold m-0 text-danger">🚨 รายการค้างชำระ / ใกล้ครบกำหนด</h5>
+      <button class="btn-close" onclick="closeModal('modalOverdue')"></button>
+    </div>
+    <div id="overdueListBody" style="max-height: 70dvh; overflow-y: auto;"></div>
+  </div>
+</div>
+
+<div id="modalSettings" class="modal-overlay center">
+  <div class="modal-sheet p-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h5 class="fw-bold m-0 text-primary">⚙️ ตั้งค่าระบบ</h5>
+      <button class="btn-close" onclick="closeModal('modalSettings')"></button>
+    </div>
+    <div class="mb-3">
+      <label class="small fw-bold mb-1">ค่าปรับล่าช้า (บาท / วัน)</label>
+      <input type="number" inputmode="numeric" id="setDailyFine" class="form-control-big text-center fw-bold" placeholder="100">
+    </div>
+    <div class="mb-3">
+      <label class="small fw-bold mb-1">เปลี่ยนรหัส PIN ปลดล็อคหน้าจอ (4 หลัก)</label>
+      <input type="tel" maxlength="4" id="setGatewayPin" class="form-control-big text-center fw-bold" placeholder="เว้นว่างหากไม่ต้องการเปลี่ยน">
+    </div>
+    <button onclick="saveSettings()" class="btn-tap bg-primary text-white w-100">💾 บันทึกการตั้งค่า</button>
+  </div>
+</div>
+
+<div id="modalLogs" class="modal-overlay">
+  <div class="modal-sheet">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h5 class="fw-bold m-0 text-primary">📜 ประวัติการใช้งานระบบ</h5>
+      <button class="btn-close" onclick="closeModal('modalLogs')"></button>
+    </div>
+    <div id="logsListBody" style="max-height: 68dvh; overflow-y: auto;"></div>
+  </div>
+</div>
+
+<div id="modalExport" class="modal-overlay center">
+  <div class="modal-sheet text-center p-4">
+    <div style="font-size: 2.6rem;">📊</div>
+    <h5 class="fw-bold text-primary mt-1 mb-2">ส่งออกรายงาน Excel</h5>
+    <p class="small text-muted mb-3">ดาวน์โหลดเป็นไฟล์ .csv เปิดใน Excel ได้ทันที</p>
+    <button onclick="exportCSV('loans')" class="btn-tap bg-primary text-white w-100 mb-2">📝 ส่งออกรายการสัญญาทั้งหมด</button>
+    <button onclick="exportCSV('payments')" class="btn-tap bg-success text-white w-100 mb-2">🧾 ส่งออกประวัติรับชำระเงิน</button>
+    <button onclick="exportCSV('clients')" class="btn-tap bg-info text-white w-100 mb-3">👥 ส่งออกรายชื่อลูกค้า</button>
+    <button onclick="closeModal('modalExport')" class="btn-tap bg-secondary bg-opacity-25 text-dark w-100">ปิดหน้าต่าง</button>
+  </div>
+</div>
+
+<div id="modalConfirm" class="modal-overlay center" style="z-index: 5000;">
+  <div class="modal-sheet text-center p-4">
+    <div style="font-size: 3rem;">⚠️</div>
+    <h5 class="fw-bold mt-2 mb-2">ยืนยันทำรายการ</h5>
+    <p id="confirmMsg" class="text-muted mb-4" style="white-space: pre-wrap;"></p>
+    <div class="d-flex gap-2">
+      <button class="btn-tap bg-secondary bg-opacity-25 text-dark w-50" onclick="closeConfirm()">ยกเลิก</button>
+      <button id="btnConfirmYes" class="btn-tap bg-danger text-white w-50" onclick="executeConfirm()">ยืนยัน</button>
+    </div>
+  </div>
+</div>
+
+<div id="modalPinAuth" class="modal-overlay center" style="z-index: 4500;">
+  <div class="modal-sheet text-center p-4">
+    <h5 class="fw-bold text-danger mb-2">🔒 ยืนยันรหัสผ่าน / PIN</h5>
+    <input type="password" id="authSecretInput" class="form-control-big text-center mb-3" placeholder="กรอกรหัสผ่านหรือ PIN">
+    <div class="d-flex gap-2">
+      <button class="btn-tap bg-secondary bg-opacity-25 text-dark w-50" onclick="closeModal('modalPinAuth')">ยกเลิก</button>
+      <button class="btn-tap bg-danger text-white w-50" onclick="confirmPinAuth()">ยืนยัน</button>
+    </div>
+  </div>
+</div>
+
+<div id="viewLogin" class="app-view">
+  <div class="login-card" id="loginCard">
+    <div style="font-size: 2.8rem; line-height: 1;">🛡️</div>
+    <h4 class="fw-bold mt-2 mb-0">Fintech Pro</h4>
+
+    <div id="stepPinPad">
+      <div id="pinHeaderBadge" class="badge bg-danger bg-opacity-10 text-danger px-3 py-2 rounded-pill fs-6 mt-2">🔒 กดรหัสปลดล็อคหน้าจอ</div>
+      <div id="pinSubText" class="text-muted small mt-1">กดตัวเลข 4 หลักเพื่อเข้าใช้งาน</div>
+      <div class="pin-dots" id="pinDots">
+        <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
+      </div>
+      <div class="keypad">
+        <button type="button" class="key-btn" onclick="pressPin('1')">1</button>
+        <button type="button" class="key-btn" onclick="pressPin('2')">2</button>
+        <button type="button" class="key-btn" onclick="pressPin('3')">3</button>
+        <button type="button" class="key-btn" onclick="pressPin('4')">4</button>
+        <button type="button" class="key-btn" onclick="pressPin('5')">5</button>
+        <button type="button" class="key-btn" onclick="pressPin('6')">6</button>
+        <button type="button" class="key-btn" onclick="pressPin('7')">7</button>
+        <button type="button" class="key-btn" onclick="pressPin('8')">8</button>
+        <button type="button" class="key-btn" onclick="pressPin('9')">9</button>
+        <button type="button" class="key-btn key-action" onclick="clearPin()">ล้าง</button>
+        <button type="button" class="key-btn" onclick="pressPin('0')">0</button>
+        <button type="button" class="key-btn key-action" onclick="deletePin()">⌫</button>
+      </div>
+    </div>
+
+    <div id="stepManualLogin" style="display: none;" class="mt-3 text-start">
+      <form onsubmit="event.preventDefault(); submitLogin();">
+        <div class="mb-3">
+          <label class="fw-bold mb-1">👤 รหัสผู้ใช้งาน (ID)</label>
+          <input type="text" id="loginUserId" class="form-control-big" placeholder="รหัสพนักงาน หรือ ลูกค้า" required>
+        </div>
+        <div class="mb-4">
+          <label class="fw-bold mb-1">🔑 รหัสผ่าน</label>
+          <div class="position-relative">
+            <input type="password" id="loginPassword" class="form-control-big" placeholder="รหัสผ่าน" required style="padding-right: 52px;">
+            <button type="button" onclick="togglePass()" class="btn position-absolute top-50 end-0 translate-middle-y me-1 fs-5 border-0 bg-transparent">👁️</button>
+          </div>
+        </div>
+        <button type="submit" class="btn-tap bg-primary text-white w-100">เข้าสู่ระบบ</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<div id="viewClient" class="app-view">
+  <div class="bank-header" style="padding-bottom: 52px;">
+    <div class="bank-top-row">
+      <div>
+        <div class="small opacity-75">บัญชีลูกค้า</div>
+        <h5 class="fw-bold m-0">👤 ข้อมูลสัญญาของฉัน</h5>
+      </div>
+      <button onclick="logout()" class="bank-logout-btn">🚪 ออก</button>
+    </div>
+  </div>
+  <div class="bank-balance-card text-center">
+    <div id="cliPhotoBox" class="mx-auto mb-2 d-flex align-items-center justify-content-center" style="width:76px; height:76px; border-radius:22px; background:#eff6ff; overflow:hidden; font-size:2.2rem;">👤</div>
+    <h5 class="fw-bold mb-1" id="cliName">-</h5>
+    <div class="small text-muted" id="cliPhone">-</div>
+  </div>
+  <div class="main-container">
+    <h6 class="fw-bold mb-2">📝 สัญญาเงินกู้</h6>
+    <div id="cliLoansList"></div>
+    <h6 class="fw-bold mt-4 mb-2">🧾 ประวัติการชำระเงิน</h6>
+    <div id="cliPaysList"></div>
+  </div>
+</div>
+
+<div id="viewUser" class="app-view">
+  <div class="bank-header">
+    <div class="bank-top-row">
+      <div class="text-truncate pe-2">
+        <div class="small opacity-75" id="uNavGroup">สาย: -</div>
+        <h5 class="fw-bold m-0 text-truncate" id="uNavName">พนักงาน</h5>
+      </div>
+      <div class="d-flex gap-2">
+        <button onclick="loadAllData()" class="bank-logout-btn">🔄</button>
+        <button onclick="logout()" class="bank-logout-btn">🚪 ออก</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="uTabDash">
+    <div class="bank-balance-card">
+      <div class="small text-muted">ยอดปล่อยกู้กำลังดำเนินการ</div>
+      <div class="fw-bold fs-2 text-primary lh-sm">฿<span id="uTotalLoan">0</span></div>
+      <div class="balance-sub-grid">
+        <div class="balance-sub-box">
+          <div class="small text-muted">ยอดคงค้าง</div>
+          <div class="fw-bold fs-5 text-warning">฿<span id="uTotalRemain">0</span></div>
+        </div>
+        <div class="balance-sub-box">
+          <div class="small text-muted">ลูกค้า Active</div>
+          <div class="fw-bold fs-5 text-success"><span id="uTotalClients">0</span> คน</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="main-container">
+      <div class="menu-grid-card">
+        <div class="fw-bold mb-3 d-flex justify-content-between align-items-center">
+          <span>📱 ทำรายการด่วน</span>
+          <span class="small text-muted fw-normal">แตะเพื่อเริ่ม</span>
+        </div>
+        <div class="menu-grid-3">
+          <button type="button" class="menu-tile" onclick="openPayModal()">
+            <div class="menu-icon-box ico-blue">💸</div>
+            <span class="menu-tile-label">รับชำระเงิน</span>
+          </button>
+          <button type="button" class="menu-tile" onclick="openCreateLoanModal()">
+            <div class="menu-icon-box ico-green">📝</div>
+            <span class="menu-tile-label">เปิดสัญญาใหม่</span>
+          </button>
+          <button type="button" class="menu-tile" onclick="document.getElementById('duePickerUser').style.display='flex'; document.getElementById('duePickerAdmin').style.display='none'; showDueByDate('user')">
+            <div class="menu-icon-box ico-amber">📅</div>
+            <span class="menu-tile-label">เช็คยอดดิว</span>
+          </button>
+        </div>
+      </div>
+
+      <h6 class="fw-bold text-danger mt-2 mb-2">🔔 ใกล้ครบกำหนด / ค้างชำระ</h6>
+      <div id="uAlertsList"></div>
+    </div>
+  </div>
+
+  <div id="uTabLoans" class="sub-page-container" style="display:none; margin-top:-42px; position:relative; z-index:5;">
+    <div class="pro-card p-3">
+      <div class="fw-bold text-primary mb-2">📝 รายการสัญญา</div>
+      <input type="text" id="uSearchLoan" class="form-control-big mb-2" placeholder="🔍 ค้นหาชื่อลูกค้า หรือ รหัสสัญญา..." oninput="renderUserLoans()">
+      <div class="d-flex gap-2">
+        <select id="uFilterCycle" class="form-select-big py-2" onchange="renderUserLoans()">
+          <option value="all">ทุกรอบ</option><option value="1">รายวัน</option><option value="7">รายสัปดาห์</option><option value="30">รายเดือน</option>
+        </select>
+        <select id="uFilterStatus" class="form-select-big py-2" onchange="renderUserLoans()">
+          <option value="Active">กำลังกู้</option><option value="Closed">ปิดยอดแล้ว</option><option value="all">ทั้งหมด</option>
+        </select>
+      </div>
+    </div>
+    <div id="uLoansList"></div>
+  </div>
+
+  <div id="uTabClients" class="sub-page-container" style="display:none; margin-top:-42px; position:relative; z-index:5;">
+    <div class="pro-card p-3">
+      <div class="fw-bold text-primary mb-2">👥 ข้อมูลลูกค้าในสาย</div>
+      <input type="text" id="uSearchClient" class="form-control-big" placeholder="🔍 ค้นหาชื่อ หรือ เบอร์โทร..." oninput="renderUserClients()">
+    </div>
+    <div id="uClientsList"></div>
+  </div>
+
+  <div id="uTabPays" class="sub-page-container" style="display:none; margin-top:-42px; position:relative; z-index:5;">
+    <div class="pro-card p-3 mb-3">
+      <div class="fw-bold text-primary m-0">🧾 ประวัติรับเงินล่าสุดในสาย</div>
+    </div>
+    <div id="uPaysList"></div>
+  </div>
+
+  <div class="bottom-nav">
+    <button class="bottom-nav-item active" id="uNavDash" onclick="switchUserTab('Dash')"><span class="nav-ico">🏠</span>หน้าแรก</button>
+    <button class="bottom-nav-item" id="uNavLoans" onclick="switchUserTab('Loans')"><span class="nav-ico">📝</span>สัญญา</button>
+    <button class="bottom-nav-item" id="uNavClients" onclick="switchUserTab('Clients')"><span class="nav-ico">👥</span>ลูกค้า</button>
+    <button class="bottom-nav-item" id="uNavPays" onclick="switchUserTab('Pays')"><span class="nav-ico">🧾</span>ประวัติ</button>
+  </div>
+</div>
+
+<div id="viewAdmin" class="app-view">
+  <div class="bank-header">
+    <div class="bank-top-row">
+      <div>
+        <div class="small opacity-75">Fintech Pro Mobile</div>
+        <h5 class="fw-bold m-0">🛡️ ผู้ดูแลระบบ</h5>
+      </div>
+      <div class="d-flex gap-1">
+        <button onclick="openSettingsModal()" class="bank-logout-btn">⚙️</button>
+        <button onclick="loadAllData()" class="bank-logout-btn">🔄</button>
+        <button onclick="logout()" class="bank-logout-btn">🚪 ออก</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="aTabDash">
+    <div class="bank-balance-card">
+      <div class="period-segment">
+        <button type="button" class="btn-chip" id="aChipToday" onclick="setAdminPeriod('today')">วันนี้</button>
+        <button type="button" class="btn-chip active" id="aChipMonth" onclick="setAdminPeriod('month')">เดือนนี้</button>
+        <button type="button" class="btn-chip" id="aChipAll" onclick="setAdminPeriod('all')">ทั้งหมด</button>
+      </div>
+
+      <div class="d-flex justify-content-between align-items-center mb-1">
+        <span class="small text-muted">ยอดปล่อยกู้รวม (Active)</span>
+        <span class="badge bg-primary bg-opacity-10 text-primary rounded-pill">ภาพรวมระบบ</span>
+      </div>
+      <div class="fw-bold fs-2 text-primary lh-sm">฿<span id="aTotalLoan">0</span></div>
+
+      <div class="balance-sub-grid">
+        <div class="balance-sub-box">
+          <div class="small text-muted">หนี้คงค้าง</div>
+          <div class="fw-bold fs-6 text-warning">฿<span id="aTotalRemain">0</span></div>
+        </div>
+        <div class="balance-sub-box">
+          <div class="small text-muted">ยอดเก็บได้จริง</div>
+          <div class="fw-bold fs-6 text-success">฿<span id="aTotalCollected">0</span></div>
+        </div>
+        <div class="balance-sub-box">
+          <div class="small text-muted">กำไรดอก + ปรับ</div>
+          <div class="fw-bold fs-6 text-primary">฿<span id="aTotalProfit">0</span></div>
+        </div>
+        <div class="balance-sub-box">
+          <div class="small text-muted">ลูกค้า / พนักงาน</div>
+          <div class="fw-bold fs-6">
+            <span class="text-success"><span id="aTotalClients">0</span></span>
+            <span class="text-muted mx-1">/</span>
+            <span style="color:#7c3aed;"><span id="aTotalStaff">0</span> คน</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="compact-filter-row">
+        <select id="aFilterGroup" class="form-select-mini" onchange="renderAdminDash()"><option value="all">ทุกสายงาน</option></select>
+        <select id="aFilterStaff" class="form-select-mini" onchange="renderAdminDash()"><option value="all">พนักงานทุกคน</option></select>
+      </div>
+    </div>
+
+    <div class="main-container">
+      <div class="menu-grid-card">
+        <div class="fw-bold mb-3 d-flex justify-content-between align-items-center">
+          <span>📱 คำสั่งด่วน</span>
+          <span class="small text-muted fw-normal">แตะเพื่อจัดการ</span>
+        </div>
+        <div class="menu-grid-3">
+          <button type="button" class="menu-tile" onclick="openStaffModal()">
+            <div class="menu-icon-box ico-cyan">➕</div>
+            <span class="menu-tile-label">เพิ่มพนักงาน</span>
+          </button>
+          <button type="button" class="menu-tile" onclick="openClientModal()">
+            <div class="menu-icon-box ico-purple">👤</div>
+            <span class="menu-tile-label">เพิ่มลูกค้า</span>
+          </button>
+          <button type="button" class="menu-tile" onclick="openOverdueModal()">
+            <div class="menu-icon-box ico-rose">🚨</div>
+            <span class="menu-tile-label">ค้างชำระ</span>
+          </button>
+          <button type="button" class="menu-tile" onclick="document.getElementById('duePickerAdmin').style.display='flex'; document.getElementById('duePickerUser').style.display='none'; showDueByDate('admin')">
+            <div class="menu-icon-box ico-amber">📅</div>
+            <span class="menu-tile-label">เช็คยอดดิว</span>
+          </button>
+          <button type="button" class="menu-tile" onclick="openLogsModal()">
+            <div class="menu-icon-box ico-slate">📜</div>
+            <span class="menu-tile-label">ประวัติระบบ</span>
+          </button>
+          <button type="button" class="menu-tile" onclick="openExportModal()">
+            <div class="menu-icon-box ico-green">📊</div>
+            <span class="menu-tile-label">ส่งออก Excel</span>
+          </button>
+        </div>
+      </div>
+
+      <h6 class="fw-bold mt-2 mb-2">📊 สรุปยอดตามสายงาน</h6>
+      <div id="aGroupSummary"></div>
+    </div>
+  </div>
+
+  <div id="aTabStaff" class="sub-page-container" style="display:none; margin-top:-42px; position:relative; z-index:5;">
+    <div class="pro-card p-3 mb-3 d-flex justify-content-between align-items-center">
+      <div class="fw-bold text-primary">👔 จัดการพนักงาน</div>
+      <button onclick="openStaffModal()" class="btn btn-primary btn-sm fw-bold rounded-pill px-3">➕ เพิ่มพนักงาน</button>
+    </div>
+    <div id="aStaffList"></div>
+  </div>
+
+  <div id="aTabClients" class="sub-page-container" style="display:none; margin-top:-42px; position:relative; z-index:5;">
+    <div class="pro-card p-3 mb-3">
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <div class="fw-bold text-primary">👥 รายชื่อลูกค้า</div>
+        <button onclick="openClientModal()" class="btn btn-success btn-sm fw-bold rounded-pill px-3">➕ เพิ่มลูกค้า</button>
+      </div>
+      <input type="text" id="aSearchClient" class="form-control-big py-2" placeholder="🔍 ค้นหาชื่อ/เบอร์..." oninput="renderAdminClients()">
+    </div>
+    <div id="aClientsList"></div>
+  </div>
+
+  <div id="aTabLoans" class="sub-page-container" style="display:none; margin-top:-42px; position:relative; z-index:5;">
+    <div class="pro-card p-3">
+      <div class="fw-bold text-primary mb-2">📝 รายการสัญญาทั้งหมด</div>
+      <input type="text" id="aSearchLoan" class="form-control-big mb-2" placeholder="🔍 ค้นหาชื่อลูกค้า / รหัสสัญญา..." oninput="renderAdminLoans()">
+      <div class="d-flex gap-2">
+        <select id="aLoanStatus" class="form-select-big py-2" onchange="renderAdminLoans()">
+          <option value="Active">กำลังกู้</option><option value="Closed">ปิดยอดแล้ว</option><option value="all">ทั้งหมด</option>
+        </select>
+        <select id="aLoanGroup" class="form-select-big py-2" onchange="renderAdminLoans()"><option value="all">ทุกสายงาน</option></select>
+      </div>
+    </div>
+    <div id="aLoansList"></div>
+  </div>
+
+  <div id="aTabPays" class="sub-page-container" style="display:none; margin-top:-42px; position:relative; z-index:5;">
+    <div class="pro-card p-3 mb-3">
+      <div class="fw-bold text-primary m-0">🧾 ประวัติการรับเงินล่าสุด</div>
+    </div>
+    <div id="aPaysList"></div>
+  </div>
+
+  <div class="bottom-nav">
+    <button class="bottom-nav-item active" id="aNavDash" onclick="switchAdminTab('Dash')"><span class="nav-ico">🏠</span>หน้าแรก</button>
+    <button class="bottom-nav-item" id="aNavStaff" onclick="switchAdminTab('Staff')"><span class="nav-ico">👔</span>พนักงาน</button>
+    <button class="bottom-nav-item" id="aNavClients" onclick="switchAdminTab('Clients')"><span class="nav-ico">👥</span>ลูกค้า</button>
+    <button class="bottom-nav-item" id="aNavLoans" onclick="switchAdminTab('Loans')"><span class="nav-ico">📝</span>สัญญา</button>
+    <button class="bottom-nav-item" id="aNavPays" onclick="switchAdminTab('Pays')"><span class="nav-ico">🧾</span>รับเงิน</button>
+  </div>
+</div>
+
+<div id="modalDue" class="modal-overlay">
+  <div class="modal-sheet">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h5 class="fw-bold m-0 text-primary">📅 ยอดครบกำหนด <span id="dueDateTitle"></span></h5>
+      <button class="btn-close" onclick="closeModal('modalDue')"></button>
+    </div>
+
+    <div id="duePickerAdmin" class="due-picker-row">
+      <input type="date" id="aFilterDueDate" class="form-control-big py-2" onchange="showDueByDate('admin')">
+      <button type="button" onclick="showDueByDate('admin')" class="btn-tap bg-primary text-white px-4">เช็ค</button>
+    </div>
+    <div id="duePickerUser" class="due-picker-row">
+      <input type="date" id="uFilterDueDate" class="form-control-big py-2" onchange="showDueByDate('user')">
+      <button type="button" onclick="showDueByDate('user')" class="btn-tap bg-primary text-white px-4">เช็ค</button>
+    </div>
+
+    <div class="pro-card text-center bg-primary bg-opacity-10 border-primary">
+      <div class="small text-muted">ยอดรวมที่ต้องเก็บ (ประเมิน)</div>
+      <h3 class="fw-bold text-primary m-0" id="dueTotalAmount">฿0</h3>
+    </div>
+    <div id="dueListBody"></div>
+  </div>
+</div>
+
+<div id="modalPay" class="modal-overlay">
+  <div class="modal-sheet">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h5 class="fw-bold m-0 text-primary">💸 รับชำระเงิน</h5>
+      <button class="btn-close" onclick="closeModal('modalPay')"></button>
+    </div>
+
+    <div id="paySelectBox" class="mb-3">
+      <label class="fw-bold mb-1">เลือกสัญญาที่ต้องการรับเงิน</label>
+      <select id="payLoanSelect" class="form-select-big" onchange="loadPayPreview(this.value)"></select>
+    </div>
+
+    <div id="payFormBody" style="display:none;">
+      <div id="payWarnBadge" class="alert alert-danger fw-bold py-2 mb-3" style="display:none;"></div>
+      <div class="pro-card text-center mb-3">
+        <div class="fw-bold fs-5 text-primary mb-2" id="pClientName">-</div>
+        <div class="row g-2 border-top pt-2">
+          <div class="col-4"><div class="small text-muted">ต้นคงเหลือ</div><b id="pRemainPrin">0</b></div>
+          <div class="col-4"><div class="small text-muted">ดอกงวดนี้</div><b class="text-warning" id="pExpInt">0</b></div>
+          <div class="col-4"><div class="small text-muted">ค่าปรับ</div><b class="text-danger" id="pExpFine">0</b></div>
+        </div>
+      </div>
+
+      <div class="d-flex gap-2 mb-3">
+        <button type="button" class="btn-chip" onclick="setPayQuick('full')">เต็มงวด</button>
+        <button type="button" class="btn-chip" onclick="setPayQuick('interest')">เฉพาะดอก</button>
+        <button type="button" class="btn-chip" onclick="setPayQuick('payoff')">🏁 ปิดยอด</button>
+      </div>
+
+      <div class="pro-card mb-3">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <label class="fw-bold text-danger m-0">ค่าปรับ (฿)</label>
+          <label class="d-flex align-items-center gap-2 m-0" style="cursor:pointer;">
+            <input type="checkbox" id="pWaiveFine" class="form-check-input m-0" style="width:20px; height:20px;" onchange="toggleWaiveFine()">
+            <span class="small fw-bold">ยกเว้นค่าปรับ</span>
+          </label>
+        </div>
+        <input type="number" inputmode="numeric" id="pFineInput" class="form-control-big mb-3 text-danger fw-bold" oninput="syncPayTotal()">
+
+        <label class="fw-bold text-primary mb-1">ยอดเงินที่รับจริง (฿)</label>
+        <input type="number" inputmode="numeric" id="pTotalInput" class="form-control-big text-center fw-bold fs-3 text-primary" style="border-color: var(--primary); background:#eff6ff;">
+      </div>
+
+      <div class="row g-2 mb-3">
+        <div class="col-6">
+          <label class="small fw-bold mb-1">วันที่รับเงิน</label>
+          <input type="date" id="pDateInput" class="form-control-big py-2" onchange="recalcPay()">
+        </div>
+        <div class="col-6">
+          <label class="small fw-bold mb-1">ช่องทาง</label>
+          <select id="pMethodInput" class="form-select-big py-2">
+            <option value="เงินโอน">เงินโอน</option>
+            <option value="เงินสด">เงินสด</option>
+          </select>
+        </div>
+      </div>
+
+      <label class="upload-btn mb-3" id="pSlipLabel">
+        <span>📷 แตะเพื่อถ่ายรูป / แนบสลิป</span>
+        <input type="file" id="pSlipFile" accept="image/*" hidden onchange="markFileSelected(this, 'pSlipLabel', '✅ แนบสลิปแล้ว')">
+      </label>
+
+      <button id="btnSubmitPay" onclick="submitPayment()" class="btn-tap bg-primary text-white w-100">✅ ยืนยันรับเงิน</button>
+    </div>
+  </div>
+</div>
+
+<div id="modalCreateLoan" class="modal-overlay">
+  <div class="modal-sheet">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h5 class="fw-bold m-0 text-success">📝 เปิดสัญญาใหม่ (<span id="clStepText">ขั้น 1/2</span>)</h5>
+      <button class="btn-close" onclick="closeModal('modalCreateLoan')"></button>
+    </div>
+
+    <div id="clStep1">
+      <label class="fw-bold mb-1">เลือกลูกค้าในสาย</label>
+      <select id="clClientSelect" class="form-select-big mb-3" onchange="toggleNewClientBox()"></select>
+
+      <div id="clNewClientBox" class="pro-card">
+        <div class="fw-bold text-primary mb-2">👤 ข้อมูลลูกค้าใหม่</div>
+        <input type="text" id="clName" class="form-control-big mb-2" placeholder="ชื่อ-นามสกุล *">
+        <input type="text" id="clNick" class="form-control-big mb-2" placeholder="ชื่อเล่น">
+        <input type="tel" id="clPhone" class="form-control-big mb-2" placeholder="เบอร์โทรศัพท์">
+        <input type="text" id="clDetails" class="form-control-big mb-3" placeholder="ที่อยู่ / รายละเอียดเพิ่มเติม">
+        <div class="row g-2">
+          <div class="col-6">
+            <label class="upload-btn" id="clPhotoLbl">
+              <span>📷 รูปหน้าตรง</span>
+              <input type="file" id="clPhoto" accept="image/*" hidden onchange="markFileSelected(this, 'clPhotoLbl', '✅ หน้าตรง')">
+            </label>
+          </div>
+          <div class="col-6">
+            <label class="upload-btn" id="clIdLbl">
+              <span>🪪 บัตร ปชช.</span>
+              <input type="file" id="clIdCard" accept="image/*" hidden onchange="markFileSelected(this, 'clIdLbl', '✅ บัตร ปชช.')">
+            </label>
+          </div>
+          <div class="col-6">
+            <label class="upload-btn" id="clHouseLbl">
+              <span>🏠 หน้าบ้าน/ร้าน</span>
+              <input type="file" id="clHouse" accept="image/*" hidden onchange="markFileSelected(this, 'clHouseLbl', '✅ หน้าบ้าน/ร้าน')">
+            </label>
+          </div>
+          <div class="col-6">
+            <label class="upload-btn" id="clExtraLbl">
+              <span>📄 เอกสารอื่นๆ</span>
+              <input type="file" id="clExtra" accept="image/*" hidden onchange="markFileSelected(this, 'clExtraLbl', '✅ เอกสารอื่นๆ')">
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <button onclick="goCreateStep(2)" class="btn-tap bg-primary text-white w-100">ถัดไป ➡️</button>
+    </div>
+
+    <div id="clStep2" style="display:none;">
+      <label class="fw-bold mb-1">ยอดเงินต้น (฿)</label>
+      <div class="d-flex gap-2 mb-2">
+        <button type="button" class="btn-chip" onclick="setLoanAmt(1000)">1,000</button>
+        <button type="button" class="btn-chip" onclick="setLoanAmt(3000)">3,000</button>
+        <button type="button" class="btn-chip" onclick="setLoanAmt(5000)">5,000</button>
+        <button type="button" class="btn-chip" onclick="setLoanAmt(10000)">10,000</button>
+      </div>
+      <input type="number" inputmode="numeric" id="clAmount" class="form-control-big fw-bold fs-4 text-primary text-center mb-3" placeholder="ระบุยอดเงิน" oninput="previewSchedule()">
+
+      <label class="fw-bold mb-1">รอบการเก็บเงิน</label>
+      <div class="d-flex gap-2 mb-2">
+        <button type="button" class="btn-chip active" id="cyChip1" onclick="setCycleQuick(1)">รายวัน</button>
+        <button type="button" class="btn-chip" id="cyChip7" onclick="setCycleQuick(7)">รายสัปดาห์</button>
+        <button type="button" class="btn-chip" id="cyChip30" onclick="setCycleQuick(30)">รายเดือน</button>
+      </div>
+      <div class="row g-2 mb-3">
+        <div class="col-4">
+          <label class="small fw-bold">รอบ (วัน)</label>
+          <input type="number" inputmode="numeric" id="clCycleDays" class="form-control-big py-2 text-center" value="1" oninput="previewSchedule()">
+        </div>
+        <div class="col-4">
+          <label class="small fw-bold">ดอกเบี้ย (%)</label>
+          <input type="number" inputmode="decimal" id="clRate" class="form-control-big py-2 text-center" value="5" oninput="previewSchedule()">
+        </div>
+        <div class="col-4">
+          <label class="small fw-bold">จำนวนงวด</label>
+          <input type="number" inputmode="numeric" id="clInst" class="form-control-big py-2 text-center" value="10" oninput="previewSchedule()">
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label class="small fw-bold mb-1">วันที่เริ่มสัญญา</label>
+        <input type="date" id="clStartDate" class="form-control-big py-2" onchange="previewSchedule()">
+      </div>
+
+      <label class="pro-card p-3 d-flex align-items-center gap-2 mb-3" style="cursor:pointer;">
+        <input type="checkbox" id="clUpfront" class="form-check-input m-0" style="width:22px; height:22px;" onchange="previewSchedule()">
+        <span class="fw-bold text-danger">หักดอกเบี้ยล่วงหน้า ณ วันทำสัญญา</span>
+      </label>
+
+      <div id="clPreviewBox" class="pro-card p-3 mb-3" style="max-height: 160px; overflow-y:auto;"></div>
+
+      <div class="d-flex gap-2">
+        <button onclick="goCreateStep(1)" class="btn-tap bg-secondary bg-opacity-25 text-dark w-50">⬅️ ย้อนกลับ</button>
+        <button id="btnSaveLoan" onclick="saveNewLoan()" class="btn-tap bg-success text-white w-50">✅ อนุมัติสัญญา</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="modalLoanDetail" class="modal-overlay">
+  <div class="modal-sheet">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h5 class="fw-bold m-0 text-primary">📄 รายละเอียดสัญญา</h5>
+      <button class="btn-close" onclick="closeModal('modalLoanDetail')"></button>
+    </div>
+
+    <div class="pro-card mb-3">
+      <h5 class="fw-bold text-primary mb-1" id="ldName">-</h5>
+      <div class="small text-muted mb-2" id="ldMeta">-</div>
+      <div class="row text-center border-top pt-2">
+        <div class="col-4"><div class="small text-muted">เงินต้น</div><b id="ldPrin">0</b></div>
+        <div class="col-4"><div class="small text-muted">ชำระแล้ว</div><b class="text-success" id="ldPaid">0</b></div>
+        <div class="col-4"><div class="small text-muted">คงเหลือ</div><b class="text-danger" id="ldRemain">0</b></div>
+      </div>
+    </div>
+
+    <div id="ldActions" class="d-flex gap-2 mb-3"></div>
+
+    <div class="tab-pills">
+      <div class="tab-pill active" id="ldTabHBtn" onclick="switchLdTab('H')">ประวัติชำระ</div>
+      <div class="tab-pill" id="ldTabSBtn" onclick="switchLdTab('S')">ตารางงวด</div>
+    </div>
+    <div id="ldHistory" style="max-height: 35dvh; overflow-y:auto;"></div>
+    <div id="ldSchedule" style="display:none; max-height: 35dvh; overflow-y:auto;"></div>
+  </div>
+</div>
+
+<div id="modalClientProfile" class="modal-overlay">
+  <div class="modal-sheet">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h5 class="fw-bold m-0 text-primary">📂 แฟ้มข้อมูลลูกค้า</h5>
+      <button class="btn-close" onclick="closeModal('modalClientProfile')"></button>
+    </div>
+    <div id="cpBody"></div>
+    <div id="cpActions" class="d-flex gap-2 my-3"></div>
+    <h6 class="fw-bold mb-2">📋 ประวัติสัญญา</h6>
+    <div id="cpLoans"></div>
+  </div>
+</div>
+
+<div id="modalClientForm" class="modal-overlay">
+  <div class="modal-sheet">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h5 class="fw-bold m-0 text-primary" id="cfTitle">👤 ข้อมูลลูกค้า</h5>
+      <button class="btn-close" onclick="closeModal('modalClientForm')"></button>
+    </div>
+    <input type="hidden" id="cfId">
+    <input type="text" id="cfName" class="form-control-big mb-2" placeholder="ชื่อ-นามสกุล *">
+    <input type="text" id="cfNick" class="form-control-big mb-2" placeholder="ชื่อเล่น">
+    <input type="tel" id="cfPhone" class="form-control-big mb-2" placeholder="เบอร์โทรศัพท์">
+    <input type="text" id="cfDetails" class="form-control-big mb-2" placeholder="ที่อยู่ / รายละเอียด">
+    <input type="text" id="cfGroup" class="form-control-big mb-3" placeholder="สายงาน / กลุ่ม">
+    <div class="row g-2 mb-3">
+      <div class="col-6">
+        <label class="upload-btn" id="cfPhotoLbl">
+          <span>📷 หน้าตรง</span>
+          <input type="file" id="cfPhoto" accept="image/*" hidden onchange="markFileSelected(this, 'cfPhotoLbl', '✅ หน้าตรง')">
+        </label>
+      </div>
+      <div class="col-6">
+        <label class="upload-btn" id="cfIdLbl">
+          <span>🪪 บัตร ปชช.</span>
+          <input type="file" id="cfIdCard" accept="image/*" hidden onchange="markFileSelected(this, 'cfIdLbl', '✅ บัตร ปชช.')">
+        </label>
+      </div>
+      <div class="col-6">
+        <label class="upload-btn" id="cfHouseLbl">
+          <span>🏠 หน้าบ้าน/ร้าน</span>
+          <input type="file" id="cfHouse" accept="image/*" hidden onchange="markFileSelected(this, 'cfHouseLbl', '✅ หน้าบ้าน/ร้าน')">
+        </label>
+      </div>
+      <div class="col-6">
+        <label class="upload-btn" id="cfExtraLbl">
+          <span>📄 เอกสารอื่นๆ</span>
+          <input type="file" id="cfExtra" accept="image/*" hidden onchange="markFileSelected(this, 'cfExtraLbl', '✅ เอกสารอื่นๆ')">
+        </label>
+      </div>
+    </div>
+    <button id="btnSaveClient" onclick="saveClientForm()" class="btn-tap bg-primary text-white w-100">💾 บันทึกข้อมูล</button>
+  </div>
+</div>
+
+<div id="modalStaffForm" class="modal-overlay">
+  <div class="modal-sheet">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h5 class="fw-bold m-0 text-primary" id="sfTitle">👔 ข้อมูลพนักงาน</h5>
+      <button class="btn-close" onclick="closeModal('modalStaffForm')"></button>
+    </div>
+    <input type="hidden" id="sfMode">
+    <input type="text" id="sfId" class="form-control-big mb-2" placeholder="รหัสพนักงาน (ID) เช่น staff01 *">
+    <input type="text" id="sfName" class="form-control-big mb-2" placeholder="ชื่อ-นามสกุล *">
+    <select id="sfRole" class="form-select-big mb-2">
+      <option value="User">พนักงานเก็บเงิน (User)</option>
+      <option value="Admin">ผู้ช่วยแอดมิน (Admin)</option>
+    </select>
+    <input type="text" id="sfGroup" class="form-control-big mb-2" placeholder="สายงาน / กลุ่ม">
+    <input type="tel" maxlength="4" id="sfPin" class="form-control-big mb-2 text-center fw-bold" placeholder="PIN 4 หลักสำหรับ NFC">
+    <input type="password" id="sfPass" class="form-control-big mb-2" placeholder="รหัสผ่าน (เว้นว่างถ้าไม่เปลี่ยน)">
+    <select id="sfStatus" class="form-select-big mb-3">
+      <option value="Active">เปิดใช้งาน (Active)</option>
+      <option value="Suspended">ระงับสิทธิ์ (Suspended)</option>
+    </select>
+    <button id="btnSaveStaff" onclick="saveStaffForm()" class="btn-tap bg-primary text-white w-100">💾 บันทึกพนักงาน</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="app.js"></script>
+</body>
+</html>

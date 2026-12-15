@@ -1,0 +1,17 @@
+name: Keep Supabase Alive
+
+on:
+  schedule:
+    # ทำงานทุกๆ 3 วัน เวลา 09:00 น. (เวลาไทย)
+    - cron: '0 2 */3 * *'
+  workflow_dispatch: # เพิ่มปุ่มให้กดทดสอบรันเองได้
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Supabase
+        run: |
+          curl -f "https://osfgsawgctbsgibcablh.supabase.co/rest/v1/clients?select=id&limit=1" \
+            -H "apikey: sb_publishable_fM_SOH9z-J1V6tPGgVxrgA_CdTj3v0i" \
+            -H "Authorization: Bearer sb_publishable_fM_SOH9z-J1V6tPGgVxrgA_CdTj3v0i"
